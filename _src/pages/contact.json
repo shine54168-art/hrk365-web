@@ -34,14 +34,14 @@
     },
     {
       "type": "cards",
-      "cols": 2,
+      "cols": 3,
       "eyebrow": {
         "zh": "團隊",
         "en": "Our teams"
       },
       "title": {
-        "zh": "聯絡窗口",
-        "en": "Who to contact"
+        "zh": "辦公室與團隊",
+        "en": "Our offices and teams"
       },
       "items": [
         {
@@ -50,8 +50,8 @@
             "en": "Taiwan team"
           },
           "body": {
-            "zh": "Email：<a href=\"mailto:Mason@hrk365.com\">Mason@hrk365.com</a>",
-            "en": "Email: <a href=\"mailto:Mason@hrk365.com\">Mason@hrk365.com</a>"
+            "zh": "3F-10, No. 82, Sec. 4, Zhongxiao E. Rd., Da'an Dist., Taipei City 106<br><br>Email：<a href=\"mailto:Mason@hrk365.com\">Mason@hrk365.com</a>",
+            "en": "3F-10, No. 82, Sec. 4, Zhongxiao E. Rd., Da'an Dist., Taipei City 106<br><br>Email: <a href=\"mailto:Mason@hrk365.com\">Mason@hrk365.com</a>"
           }
         },
         {
@@ -60,8 +60,18 @@
             "en": "Vietnam team"
           },
           "body": {
-            "zh": "聯絡方式即將公布，目前請來信 <a href=\"mailto:Mason@hrk365.com\">Mason@hrk365.com</a>。",
-            "en": "Direct contact details coming soon. In the meantime, please write to <a href=\"mailto:Mason@hrk365.com\">Mason@hrk365.com</a>."
+            "zh": "辦公室地址即將公布。<br><br>Email：<a href=\"mailto:info@hrk365.com\">info@hrk365.com</a>",
+            "en": "Office address coming soon.<br><br>Email: <a href=\"mailto:info@hrk365.com\">info@hrk365.com</a>"
+          }
+        },
+        {
+          "title": {
+            "zh": "新加坡總部",
+            "en": "Singapore HQ"
+          },
+          "body": {
+            "zh": "Level 17, Frasers Tower, 182 Cecil Street, Singapore 069547",
+            "en": "Level 17, Frasers Tower, 182 Cecil Street, Singapore 069547"
           }
         }
       ]
