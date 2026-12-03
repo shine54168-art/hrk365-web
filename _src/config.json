@@ -147,6 +147,13 @@
         "en": "Insights"
       },
       "href": "/insights/"
+    },
+    {
+      "label": {
+        "zh": "聯絡我們",
+        "en": "Contact"
+      },
+      "href": "/contact/"
     }
   ],
   "footer": {
@@ -256,13 +263,6 @@
               "en": "For Candidates"
             },
             "href": "/candidates/"
-          },
-          {
-            "label": {
-              "zh": "聯絡我們",
-              "en": "Contact"
-            },
-            "href": "/contact/"
           }
         ]
       }
@@ -272,14 +272,20 @@
     "zh": [
       "台灣（主要市場）",
       "新加坡（總部）",
+      "越南",
       "馬來西亞",
-      "越南"
+      "泰國",
+      "菲律賓",
+      "印尼"
     ],
     "en": [
       "Taiwan (primary market)",
       "Singapore (HQ)",
+      "Vietnam",
       "Malaysia",
-      "Vietnam"
+      "Thailand",
+      "Philippines",
+      "Indonesia"
     ]
   }
 }

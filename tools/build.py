@@ -80,8 +80,7 @@ def btn(cta, lang, default="btn--primary"):
 
 
 def btn_row(ctas, lang, default="btn--primary"):
-    # Contact channels are withheld until engagements close, so the contact
-    # page is gone — drop every CTA that pointed at it.
+    # Contact CTA buttons stay off; the contact page is reached via nav/footer.
     ctas = [c for c in (ctas or []) if c.get("href") != "/contact/"]
     if not ctas:
         return ""
@@ -239,13 +238,20 @@ def b_stats(b, lang, cfg):
 
 def b_table(b, lang, cfg):
     h = section_open(b) + head(b, lang)
-    h += '<div class="tablewrap" data-reveal><table><thead><tr>'
+    tog = b.get("toggle")
+    if tog:
+        h += ('<details class="feedetails" data-reveal><summary class="feedetails__toggle"><span>%s</span>'
+              '<svg class="feedetails__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>'
+              '<div class="tablewrap feedetails__body"><table><thead><tr>' % esc(t(tog, lang)))
+    else:
+        h += '<div class="tablewrap" data-reveal><table><thead><tr>'
     for c in b["columns"]:
         h += "<th>%s</th>" % esc(t(c, lang))
     h += "</tr></thead><tbody>"
     for row in b["rows"]:
         h += "<tr>%s</tr>" % "".join("<td>%s</td>" % t(c, lang) for c in row)
-    return h + "</tbody></table></div>" + SECTION_CLOSE
+    h += "</tbody></table></div>" + ("</details>" if tog else "")
+    return h + SECTION_CLOSE
 
 
 def b_faq(b, lang, cfg):
@@ -488,13 +494,17 @@ def render_footer(cfg, lang):
     h += '<p class="footer__about">%s</p>' % about
     h += "</div>"
     for col in cfg["footer"]["columns"]:
-        links = [l for l in col["links"] if l.get("href") != "/contact/"]
+        links = col["links"]
         if not links:
             continue
         h += "<div><h4>%s</h4>" % esc(t(col["title"], lang))
         for l in links:
             h += '<a href="%s">%s</a>' % (esc(url(l["href"], lang)), esc(t(l["label"], lang)))
         h += "</div>"
+    h += "<div><h4>%s</h4>" % ("聯絡資訊" if lang == "zh" else "Contact")
+    h += '<a href="mailto:%s">%s</a>' % (esc(c["email"]), esc(c["email"]))
+    h += '<a href="/contact/">%s</a>' % ("各地團隊聯絡方式" if lang == "zh" else "Team contacts")
+    h += "</div>"
     h += "</div>"
     h += ('<div class="footer__meta"><span>&copy; <span class="js-year">%s</span> %s. %s</span></div>'
           % (date.today().year, esc(b["name"]),
@@ -616,9 +626,6 @@ def build():
             pages.append(json.load(open(os.path.join(SRC, "pages", fn), encoding="utf-8")))
     pages.sort(key=lambda p: (p["slug"].count("/"), p["slug"]))
 
-    # Contact details are withheld until engagements close — no contact page.
-    pages = [p for p in pages if p["slug"].strip("/") != "contact"]
-
     # Clear trees from the old bilingual build.
     for stale in ("en", "contact"):
         shutil.rmtree(os.path.join(ROOT, stale), ignore_errors=True)
@@ -667,11 +674,6 @@ def build():
         target = "/" + rel
         with open(os.path.join(stub_dir, "index.html"), "w", encoding="utf-8") as f:
             f.write(REDIRECT.format(target=target, canonical=base_url + target))
-    for old in ("contact/", "en/contact/"):
-        stub_dir = os.path.join(ROOT, old)
-        os.makedirs(stub_dir, exist_ok=True)
-        with open(os.path.join(stub_dir, "index.html"), "w", encoding="utf-8") as f:
-            f.write(REDIRECT.format(target="/", canonical=base_url + "/"))
 
     # sitemap + robots
     urls = "".join(

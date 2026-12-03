@@ -182,7 +182,7 @@
       ]
     },
     {
-      "type": "table",
+      "type": "table", "toggle": {"zh": "查看示範費率表", "en": "View sample fee schedule"},
       "soft": true,
       "eyebrow": {
         "zh": "商務條件",

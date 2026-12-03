@@ -336,7 +336,7 @@ td:first-child{font-weight:600;color:var(--ink)}
 
 /* ---------- footer ---------- */
 .footer{background:var(--brand-900);color:rgba(255,255,255,.72);padding:66px 0 30px;font-size:.94rem}
-.footer__grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:44px}
+.footer__grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.1fr;gap:32px}
 .footer h4{color:#fff;font-size:.8rem;letter-spacing:.13em;text-transform:uppercase;margin-bottom:18px}
 .footer a{color:rgba(255,255,255,.72);display:block;padding:5px 0}
 .footer a:hover{color:#fff}
