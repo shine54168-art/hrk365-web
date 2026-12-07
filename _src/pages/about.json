@@ -69,7 +69,8 @@
             "en": "<strong>Together</strong> — regional coverage when clients also operate in Singapore, Vietnam, Malaysia, Thailand, the Philippines or Indonesia."
           }
         ]
-      }
+      },
+      "id": "where-we-came-from"
     },
     {
       "type": "split",
@@ -144,7 +145,8 @@
             "en": "We do not source from clients we are serving. Which companies are off-limits and for how long is written into the contract before we start — no grey areas."
           }
         }
-      ]
+      ],
+      "id": "our-principles"
     },
     {
       "type": "steps",
@@ -208,7 +210,8 @@
             "en": "We check in after the start date, and replace the hire at no additional fee if it does not work out within the guarantee period. Anything we noticed about the organisation along the way, we tell you."
           }
         }
-      ]
+      ],
+      "id": "how-we-work"
     },
     {
       "type": "cta",

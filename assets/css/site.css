@@ -436,3 +436,5 @@ td:first-child{font-weight:600;color:var(--ink)}
 @media (prefers-reduced-motion:reduce){
   .flow__fill,.flow__dot,.flow__card{transition:none;animation:none}
 }
+
+section[id]{scroll-margin-top:90px}

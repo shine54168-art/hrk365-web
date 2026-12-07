@@ -42,102 +42,74 @@
     {
       "label": {
         "zh": "關於我們",
-        "en": "About"
+        "en": "About Us"
       },
-      "href": "/about/"
-    },
-    {
-      "label": {
-        "zh": "合作流程",
-        "en": "Process"
-      },
-      "href": "/process/"
-    },
-    {
-      "label": {
-        "zh": "招募服務",
-        "en": "Recruitment"
-      },
-      "href": "/services/",
+      "href": "/about/",
       "children": [
         {
           "label": {
-            "zh": "正職人才推薦（獵才）",
-            "en": "Permanent Placement"
+            "zh": "我們的來由",
+            "en": "Where We Came From"
           },
-          "href": "/services/permanent/"
+          "href": "/about/#where-we-came-from"
         },
         {
           "label": {
-            "zh": "人力派遣／約聘",
-            "en": "Contract & Temporary Staffing"
+            "zh": "我們的原則",
+            "en": "Our Principles"
           },
-          "href": "/services/contract/"
+          "href": "/about/#our-principles"
         },
         {
           "label": {
-            "zh": "大量招募／RPO",
-            "en": "Volume Hiring & RPO"
+            "zh": "我們如何運作",
+            "en": "How We Work"
           },
-          "href": "/services/rpo/"
-        },
-        {
-          "label": {
-            "zh": "薪資外包／勞健保實務",
-            "en": "Payroll & Statutory Outsourcing"
-          },
-          "href": "/services/payroll/"
+          "href": "/about/#how-we-work"
         }
       ]
     },
     {
       "label": {
-        "zh": "HR 顧問",
-        "en": "HR Consulting"
+        "zh": "企業客戶",
+        "en": "Employers"
       },
-      "href": "/consulting/"
-    },
-    {
-      "label": {
-        "zh": "專注產業",
-        "en": "Industries"
-      },
-      "href": "/industries/",
+      "href": "/services/",
       "children": [
         {
           "label": {
-            "zh": "半導體",
-            "en": "Semiconductor"
+            "zh": "合作方式",
+            "en": "How We Engage"
           },
-          "href": "/industries/semiconductor/"
+          "href": "/process/"
         },
         {
           "label": {
-            "zh": "科技／IT 軟體",
-            "en": "Technology & IT"
+            "zh": "我們的服務",
+            "en": "Our Services"
           },
-          "href": "/industries/technology/"
+          "href": "/services/"
         },
         {
           "label": {
-            "zh": "製造／電子零組件",
-            "en": "Manufacturing & Electronics"
+            "zh": "HR 顧問服務",
+            "en": "HR Advisory Services"
           },
-          "href": "/industries/manufacturing/"
+          "href": "/consulting/"
         },
         {
           "label": {
-            "zh": "金融／專業服務",
-            "en": "Financial & Professional Services"
+            "zh": "我們的專長",
+            "en": "Our Expertise"
           },
-          "href": "/industries/finance/"
+          "href": "/industries/"
         }
       ]
     },
     {
       "label": {
         "zh": "求職者",
-        "en": "Candidates"
+        "en": "Job Seekers / Employees"
       },
       "href": "/candidates/"
     },
