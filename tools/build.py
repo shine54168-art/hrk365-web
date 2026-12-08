@@ -522,7 +522,7 @@ def render_footer(cfg, lang):
             h += '<a href="%s">%s</a>' % (esc(url(l["href"], lang)), esc(t(l["label"], lang)))
         h += "</div>"
     h += "<div><h4>%s</h4>" % ("聯絡資訊" if lang == "zh" else "Contact")
-    h += '<a href="mailto:%s">Taiwan: %s</a>' % (esc(c["email"]), esc(c["email"]))
+    h += '<a href="mailto:%s">Taiwan &amp; Singapore: %s</a>' % (esc(c["email"]), esc(c["email"]))
     h += '<a href="mailto:info@hrk365.com">Vietnam: info@hrk365.com</a>'
     h += '<a href="/contact/">%s</a>' % ("辦公室與團隊" if lang == "zh" else "Offices &amp; teams")
     h += "</div>"
