@@ -568,3 +568,8 @@ body.menu-open .nav{backdrop-filter:none;-webkit-backdrop-filter:none;background
 @media (max-width:720px){.hero__net{opacity:.5}}
 .mobile a.m-cta{display:flex;justify-content:center;padding:15px 0}
 @media (max-width:1000px){.nav__actions{margin-left:auto}}
+.footer__meta a{margin-left:18px;color:inherit;opacity:.8;text-decoration:underline;text-underline-offset:3px}.footer__meta a:hover{opacity:1}
+.form__note a{color:var(--accent-600);text-decoration:underline;text-underline-offset:3px}
+.lede h3{font-family:var(--font-body,inherit);font-size:1.08rem;margin:1.6em 0 .4em;color:var(--ink)}
+.lede ul{padding-left:1.2em;margin:.4em 0}.lede li{margin:.3em 0}
+.lede ul{list-style:disc}
