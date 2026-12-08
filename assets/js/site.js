@@ -183,6 +183,49 @@
     start();
   }
 
+  /* ---- interactive market map ---- */
+  document.querySelectorAll('[data-map]').forEach(function (root) {
+    var info = JSON.parse(root.querySelector('[data-map-info]').textContent);
+    var panel = root.querySelector('.map__panel');
+    var order = Object.keys(info), cur = null, auto = null, touched = false;
+    var q = function (sel) { return root.querySelector(sel); };
+    var show = function (k) {
+      if (!info[k]) return;
+      cur = k;
+      root.querySelectorAll('[data-m],[data-chip],[data-lbl]').forEach(function (el) {
+        var on = (el.getAttribute('data-m') || el.getAttribute('data-chip') || el.getAttribute('data-lbl')) === k;
+        el.classList.toggle('is-active', on);
+      });
+      var d = info[k];
+      q('[data-role]').textContent = d.role;
+      q('[data-name]').textContent = d.name;
+      q('[data-text]').textContent = d.text;
+      var m = q('[data-mail]');
+      if (d.mail) { m.href = 'mailto:' + d.mail; m.textContent = d.mail; m.style.display = ''; }
+      else { m.style.display = 'none'; }
+      panel.classList.remove('swap'); void panel.offsetWidth; panel.classList.add('swap');
+    };
+    var stop = function () { touched = true; if (auto) { clearInterval(auto); auto = null; } };
+    root.querySelectorAll('[data-m]').forEach(function (el) {
+      var k = el.getAttribute('data-m');
+      el.addEventListener('mouseenter', function () { stop(); show(k); });
+      el.addEventListener('focus', function () { stop(); show(k); });
+      el.addEventListener('click', function () { stop(); show(k); });
+      el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); stop(); show(k); } });
+    });
+    root.querySelectorAll('[data-chip]').forEach(function (el) {
+      el.addEventListener('click', function () { stop(); show(el.getAttribute('data-chip')); });
+    });
+    show('taiwan');
+    if (!window.matchMedia('(prefers-reduced-motion:reduce)').matches && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) {
+        if (en[0].isIntersecting && !touched && !auto) {
+          auto = setInterval(function () { show(order[(order.indexOf(cur) + 1) % order.length]); }, 3200);
+        } else if (!en[0].isIntersecting && auto) { clearInterval(auto); auto = null; }
+      }, { threshold: .4 }).observe(root);
+    }
+  });
+
   /* ---- year ---- */
   document.querySelectorAll('.js-year').forEach(function (el) {
     el.textContent = new Date().getFullYear();

@@ -435,7 +435,57 @@ def b_flow(b, lang, cfg):
     return h + SECTION_CLOSE
 
 
+MAP_INFO = {
+    "taiwan": ("Taiwan", "Taiwan team", "Our Taiwan team works from Taipei: recruitment, contract staffing and HR consulting for employers in Taiwan.", "service@hrk365.com"),
+    "singapore": ("Singapore", "Headquarters", "Our headquarters. Operating standards, candidate vetting protocol, data protection and conflict-of-interest policy are set here.", "service@hrk365.com"),
+    "vietnam": ("Vietnam", "Vietnam team", "Local talent network, candidate sourcing and on-the-ground hiring support in Vietnam.", "info@hrk365.com"),
+    "malaysia": ("Malaysia", "Regional coverage", "Covered together with our Singapore, Taiwan and Vietnam teams when clients hire here.", ""),
+    "thailand": ("Thailand", "Regional coverage", "Covered together with our Singapore, Taiwan and Vietnam teams when clients hire here.", ""),
+    "philippines": ("Philippines", "Regional coverage", "Covered together with our Singapore, Taiwan and Vietnam teams when clients hire here.", ""),
+    "indonesia": ("Indonesia", "Regional coverage", "Covered together with our Singapore, Taiwan and Vietnam teams when clients hire here.", ""),
+}
+MAP_ORDER = ["taiwan", "singapore", "vietnam", "malaysia", "thailand", "philippines", "indonesia"]
+MAP_PINS = {"taiwan": "taipei", "singapore": "singapore", "vietnam": "vietnam"}
+
+
+def b_map(b, lang, cfg):
+    import json as _j
+    g = _j.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "_src", "map.json"), encoding="utf-8"))
+    h = section_open(b) + head(b, lang)
+    if b.get("sub"):
+        h += '<p class="map__sub" data-reveal>%s</p>' % esc(t(b["sub"], lang))
+    h += '<div class="map" data-map data-reveal><div class="map__stage">'
+    h += '<svg viewBox="0 0 %d %d" role="img" aria-label="Map of the markets HiReKing serves">' % (g["w"], g["h"])
+    h += '<defs><radialGradient id="mapsea" cx="50%%" cy="40%%" r="75%%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F6E9DE"/></radialGradient></defs>'
+    h += '<rect width="%d" height="%d" fill="url(#mapsea)"/>' % (g["w"], g["h"])
+    h += '<g class="map__land">%s</g>' % "".join('<path d="%s"/>' % d for d in g["land"])
+    for k in MAP_ORDER:
+        if k == "singapore":
+            continue
+        h += '<path class="map__c" data-m="%s" tabindex="0" role="button" aria-label="%s" d="%s"/>' % (k, MAP_INFO[k][0], g["hl"][k])
+    x, y = g["pts"]["singapore"]
+    h += '<g class="map__c map__c--dot" data-m="singapore" tabindex="0" role="button" aria-label="Singapore"><circle class="map__hit" cx="%s" cy="%s" r="20"/><circle class="map__sg" cx="%s" cy="%s" r="7"/></g>' % (x, y, x, y)
+    for k, pk in MAP_PINS.items():
+        x, y = g["pts"][pk]
+        h += '<g class="map__pin" data-pin="%s" pointer-events="none"><circle class="map__pulse" cx="%s" cy="%s" r="8"/><circle class="map__dot" cx="%s" cy="%s" r="5"/></g>' % (k, x, y, x, y)
+    for k in MAP_ORDER:
+        x, y = g["pts"][MAP_PINS.get(k, k)] if k in MAP_PINS else g["pts"][k]
+        dx, dy = {"taiwan": (16, -2), "singapore": (14, 20), "vietnam": (18, 4), "malaysia": (-6, 0), "thailand": (-6, 0), "philippines": (6, 0), "indonesia": (0, 0)}[k]
+        anchor = "start" if k in ("taiwan", "singapore", "vietnam") else "middle"
+        h += '<text class="map__lbl" data-lbl="%s" x="%s" y="%s" text-anchor="%s">%s</text>' % (k, x + dx, y + dy, anchor, MAP_INFO[k][0])
+    h += '</svg></div><aside class="map__panel" aria-live="polite">'
+    h += '<span class="map__role" data-role></span><h3 data-name></h3><p data-text></p><a class="map__mail" data-mail href="#"></a>'
+    h += '<div class="map__chips">'
+    for k in MAP_ORDER:
+        h += '<button type="button" class="map__chip" data-chip="%s">%s</button>' % (k, MAP_INFO[k][0])
+    h += '</div></aside>'
+    info = {k: {"name": v[0], "role": v[1], "text": v[2], "mail": v[3]} for k, v in MAP_INFO.items()}
+    h += '<script type="application/json" data-map-info>%s</script>' % _j.dumps(info)
+    return h + "</div>" + SECTION_CLOSE
+
+
 BLOCKS = {
+    "map": b_map,
     "hero": b_hero, "pagehero": b_pagehero, "cards": b_cards, "split": b_split,
     "flow": b_flow,
     "steps": b_steps, "stats": b_stats, "table": b_table, "faq": b_faq,

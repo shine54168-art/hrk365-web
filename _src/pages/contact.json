@@ -77,9 +77,8 @@
       ]
     },
     {
-      "type": "cards",
+      "type": "map",
       "soft": true,
-      "cols": 4,
       "eyebrow": {
         "zh": "服務範圍",
         "en": "Coverage"
@@ -88,50 +87,11 @@
         "zh": "服務市場",
         "en": "Markets we serve"
       },
-      "items": [
-        {
-          "title": {
-            "zh": "台灣",
-            "en": "Taiwan"
-          }
-        },
-        {
-          "title": {
-            "zh": "新加坡",
-            "en": "Singapore"
-          }
-        },
-        {
-          "title": {
-            "zh": "越南",
-            "en": "Vietnam"
-          }
-        },
-        {
-          "title": {
-            "zh": "馬來西亞",
-            "en": "Malaysia"
-          }
-        },
-        {
-          "title": {
-            "zh": "泰國",
-            "en": "Thailand"
-          }
-        },
-        {
-          "title": {
-            "zh": "菲律賓",
-            "en": "Philippines"
-          }
-        },
-        {
-          "title": {
-            "zh": "印尼",
-            "en": "Indonesia"
-          }
-        }
-      ]
+      "sub": {
+        "zh": "點選地圖上的國家，查看我們在當地的團隊與服務方式。",
+        "en": "Select a country on the map to see how we work there."
+      },
+      "id": "markets"
     }
   ]
 }
