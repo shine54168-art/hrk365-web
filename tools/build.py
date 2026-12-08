@@ -315,7 +315,7 @@ def b_contact(b, lang, cfg):
         "en": {"name": "Name", "company": "Company", "email": "Work email", "phone": "Phone",
                "topic": "What do you need?", "msg": "Tell us about the role or project",
                "send": "Send enquiry",
-               "note": "We reply within one business day. Your details are used for this enquiry only. <a href=\"/privacy/\">隱私權政策</a>",
+               "note": "We reply within one business day. Your details are used for this enquiry only. <a href=\"/privacy/\">Privacy Policy</a>",
                "topics": ["Permanent placement", "Contract staffing", "Volume hiring / RPO",
                           "Payroll outsourcing", "HR consulting", "Something else"],
                "dt": ["Email", "Phone", "LINE", "Address", "Hours"]},
@@ -530,7 +530,7 @@ def render_footer(cfg, lang):
     h += ('<div class="footer__meta"><span>&copy; <span class="js-year">%s</span> %s. %s</span></div>'
           % (date.today().year, esc(b["name"]),
              "All rights reserved." if lang == "en" else "版權所有。")
-          + '<a href="%s">隱私權政策</a>' % url("/privacy/", lang))
+          + '<a href="%s">%s</a>' % (url("/privacy/", lang), "隱私權政策" if lang == "zh" else "Privacy Policy"))
     return h + "</div></footer>"
 
 
