@@ -1,27 +1,27 @@
 {
   "slug": "",
   "title": {
-    "zh": "HiReKing｜來自新加坡的獵頭品牌，專注台灣半導體與科技人才",
-    "en": "HiReKing | A Singapore search firm focused on Taiwan's semiconductor and technology talent"
+    "zh": "HiReKing｜一次成就一位，看重你的價值",
+    "en": "HiReKing | One hire at a time. We value your value."
   },
   "desc": {
-    "zh": "HiReKing 是來自新加坡的獵頭品牌，在台灣設立專屬團隊，聚焦半導體、科技製造與科技業人才。顧問來自台灣一線同業，作業與治理制度承襲新加坡總部。",
-    "en": "HiReKing is a Singapore-born search firm with a dedicated Taiwan team, focused on semiconductor, advanced manufacturing and technology talent. Our consultants come from Taiwan's leading search firms; our process and governance come from Singapore."
+    "zh": "HiReKing 源自新加坡，為台灣與東南亞企業提供獵才、派遣、薪資外包與 HR 顧問。一次成就一位人才。",
+    "en": "HiReKing is a Singapore-born search and HR consulting firm serving employers across Taiwan and Southeast Asia. One hire at a time."
   },
   "blocks": [
     {
       "type": "hero",
       "eyebrow": {
-        "zh": "新加坡獵頭品牌 · 台灣專屬團隊",
-        "en": "Singapore search firm · Dedicated Taiwan team"
+        "zh": "一次成就一位人才",
+        "en": "One hire at a time"
       },
       "title": {
-        "zh": "新加坡的獵頭標準，<br>打<span class=\"grad\">台灣的半導體戰場</span>。",
-        "en": "Singapore search standards,<br>aimed at <span class=\"grad\">Taiwan's semiconductor market</span>."
+        "zh": "一次成就一位人才。<br><span class=\"grad\">我們看重你的價值。</span>",
+        "en": "One hire at a time.<br><span class=\"grad\">We value your value.</span>"
       },
       "sub": {
-        "zh": "HiReKing 來自新加坡，在台灣設立專屬團隊，聚焦半導體與科技製造人才。顧問全數來自台灣一線人力資源同業，帶著本地累積的產業網絡；作業流程、人選查核與資料治理，則承襲新加坡總部的制度。",
-        "en": "HiReKing is a Singapore search firm with a team built specifically for Taiwan, focused on semiconductor and advanced manufacturing talent. Every consultant comes from a leading Taiwanese search firm and brings a local industry network - running on the process, candidate vetting and data governance standards of our Singapore parent."
+        "zh": "HiReKing 源自新加坡，為台灣與東南亞的企業提供獵才、派遣、薪資外包與 HR 顧問，專注半導體、先進製造與科技人才。",
+        "en": "HiReKing is a Singapore-born search and HR consulting firm serving employers across Taiwan and Southeast Asia, focused on semiconductor, advanced manufacturing and technology talent."
       },
       "ctas": [
         {
@@ -43,8 +43,8 @@
       "markets": true,
       "card": {
         "title": {
-          "zh": "品牌是新的，團隊不是",
-          "en": "The brand is new. The team is not."
+          "zh": "為什麼選擇 HiReKing",
+          "en": "Why HiReKing"
         },
         "items": [
           {

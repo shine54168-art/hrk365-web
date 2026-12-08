@@ -271,7 +271,7 @@
   },
   "markets": {
     "zh": [
-      "台灣（主要市場）",
+      "台灣",
       "新加坡（總部）",
       "越南",
       "馬來西亞",
@@ -280,11 +280,20 @@
       "印尼"
     ],
     "en": [
-      "Taiwan (primary market)",
+      "Taiwan",
       "Singapore (Headquarters)",
       "Vietnam",
       "Malaysia",
       "Thailand",
+      "Philippines",
+      "Indonesia"
+    ],
+    "vi": [
+      "Đài Loan",
+      "Singapore (Trụ sở chính)",
+      "Việt Nam",
+      "Malaysia",
+      "Thái Lan",
       "Philippines",
       "Indonesia"
     ]

@@ -23,8 +23,19 @@ from datetime import date
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "_src")
-LANGS = ("en",)          # zh content is archived in _src JSON; only English is published
-HTML_LANG = {"zh": "zh-Hant", "en": "en"}
+LANGS = ("en", "vi")   # en at the site root, vi under /vi/ (zh content stays archived in _src)
+HTML_LANG = {"zh": "zh-Hant", "en": "en", "vi": "vi"}
+LANG_NAME = {"en": "English", "zh": "繁體中文", "vi": "Tiếng Việt"}
+LANG_SHORT = {"en": "EN", "zh": "繁中", "vi": "VI"}
+try:
+    VI = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "_src", "vi.json"), encoding="utf-8"))
+except Exception:
+    VI = {}
+MISSING = []
+
+
+def ui(lang, en, zh, vi):
+    return {"en": en, "zh": zh, "vi": vi}[lang]
 NAV_TAGLINE = "Comprehensive HR Consulting &amp; Strategic Workforce Solutions across APAC."
 
 
@@ -32,6 +43,13 @@ NAV_TAGLINE = "Comprehensive HR Consulting &amp; Strategic Workforce Solutions a
 def t(val, lang):
     """Pick a language out of a {"zh": ..., "en": ...} pair, or pass through."""
     if isinstance(val, dict) and ("zh" in val or "en" in val):
+        if lang == "vi":
+            en = val.get("en", "")
+            if en in VI:
+                return VI[en]
+            if en and en not in MISSING:
+                MISSING.append(en)
+            return en
         return val.get(lang, val.get("zh", ""))
     return val if val is not None else ""
 
@@ -154,7 +172,7 @@ def b_pagehero(b, lang, cfg):
     h = '<header class="hero hero--page">%s<div class="wrap">' % HERO_FX
     crumbs = b.get("crumbs") or []
     if crumbs:
-        parts = ['<a href="%s">%s</a>' % (url("/", lang), "首頁" if lang == "zh" else "Home")]
+        parts = ['<a href="%s">%s</a>' % (url("/", lang), ui(lang, "Home", "首頁", "Trang chủ"))]
         for c in crumbs:
             if c.get("href"):
                 parts.append('<a href="%s">%s</a>' % (esc(url(c["href"], lang)), esc(t(c["label"], lang))))
@@ -278,7 +296,7 @@ def b_quotes(b, lang, cfg):
 
 def b_logos(b, lang, cfg):
     h = section_open(b) + head(b, lang, True)
-    slot = "客戶標誌待補" if lang == "zh" else "Client logo TBC"
+    slot = ui(lang, "Client logo TBC", "客戶標誌待補", "Logo khách hàng")
     slots = ('<div class="logo-slot">%s</div>' % slot) * b.get("count", 6)
     h += '<div class="logo-row" data-reveal>%s</div>' % slots
     return h + SECTION_CLOSE
@@ -292,7 +310,7 @@ def b_posts(b, lang, cfg):
         h += '<time>%s</time>' % esc(t(it.get("date", ""), lang))
         h += "<h3>%s</h3><p>%s</p></div>" % (t(it["title"], lang), t(it["body"], lang))
         h += '<span class="cardlink">%s %s</span>' % (
-            "即將上線" if lang == "zh" else "Coming soon", ARROW)
+            ui(lang, "Coming soon", "即將上線", "Sắp ra mắt"), ARROW)
         h += "</article>"
     return h + "</div>" + SECTION_CLOSE
 
@@ -319,6 +337,13 @@ def b_contact(b, lang, cfg):
                "topics": ["Permanent placement", "Contract staffing", "Volume hiring / RPO",
                           "Payroll outsourcing", "HR consulting", "Something else"],
                "dt": ["Email", "Phone", "LINE", "Address", "Hours"]},
+        "vi": {"name": "Họ và tên", "company": "Công ty", "email": "Email công việc", "phone": "Số điện thoại",
+               "topic": "Bạn cần hỗ trợ gì?", "msg": "Cho chúng tôi biết về vị trí hoặc dự án của bạn",
+               "send": "Gửi yêu cầu",
+               "note": "Chúng tôi phản hồi trong vòng một ngày làm việc. Thông tin của bạn chỉ dùng cho yêu cầu này. <a href=\"/privacy/\">Chính sách quyền riêng tư</a>",
+               "topics": ["Tuyển dụng nhân sự chính thức", "Cung ứng nhân sự / hợp đồng", "Tuyển dụng số lượng lớn / RPO",
+                          "Dịch vụ tính lương", "Tư vấn nhân sự", "Nhu cầu khác"],
+               "dt": ["Email", "Điện thoại", "LINE", "Địa chỉ", "Giờ làm việc"]},
     }[lang]
     opts = "".join("<option>%s</option>" % esc(o) for o in L["topics"])
     endpoint = c.get("form_endpoint") or ""
@@ -330,7 +355,8 @@ def b_contact(b, lang, cfg):
         # so enquiries still reach us on a purely static host.
         form_attrs = 'data-mailto="%s"' % esc(c["email"])
         note = {"zh": "送出後會開啟你的郵件軟體並帶入內容，寄到 %s。也可以直接來信。" % c["email"],
-                "en": "Submitting opens your email client with the details filled in, addressed to %s. You are welcome to write to us directly."  % c["email"]}[lang]
+                "en": "Submitting opens your email client with the details filled in, addressed to %s. You are welcome to write to us directly."  % c["email"],
+                "vi": "Sau khi gửi, ứng dụng email của bạn sẽ mở ra với nội dung đã điền sẵn, gửi tới %s. Bạn cũng có thể viết thư trực tiếp cho chúng tôi." % c["email"]}[lang]
     h = section_open(b) + head(b, lang)
     h += '<div class="split" style="align-items:start"><div data-reveal>'
     h += ('<form class="form" %s>'
@@ -397,7 +423,7 @@ def b_flow(b, lang, cfg):
         if i in par:
             h += '<div class="flow__pair">'
             h += ('<span class="flow__pairtag">%s</span>'
-                  % ("並行進行" if lang == "zh" else "in parallel"))
+                  % (ui(lang, "in parallel", "並行進行", "song song")))
             while i < len(items) and i in par:
                 h += node(i, items[i])
                 i += 1
@@ -413,17 +439,17 @@ def b_flow(b, lang, cfg):
         h += ('<article class="flow__card" role="tabpanel" id="flowcard-%d" '
               'aria-labelledby="flowtab-%d" tabindex="-1"%s>' % (i, i, hidden))
         h += ('<span class="flow__kicker">%s %02d / %02d</span>'
-              % ("步驟" if lang == "zh" else "Step", i + 1, len(items)))
+              % (ui(lang, "Step", "步驟", "Bước"), i + 1, len(items)))
         h += "<h3>%s</h3>" % t(it["title"], lang)
         h += "<p>%s</p>" % t(it["body"], lang)
         if it.get("outs"):
             h += ('<h4 class="flow__outs-title">%s</h4>'
-                  % ("這一步你會得到" if lang == "zh" else "What you get"))
+                  % (ui(lang, "What you get", "這一步你會得到", "Bạn nhận được")))
             h += '<ul class="flow__outs">%s</ul>' % "".join(
                 "<li>%s%s</li>" % (TICK, t(o, lang)) for o in it["outs"])
         h += "</article>"
-    nxt = "下一步" if lang == "zh" else "Next"
-    prv = "上一步" if lang == "zh" else "Back"
+    nxt = ui(lang, "Next", "下一步", "Bước tiếp theo")
+    prv = ui(lang, "Back", "上一步", "Bước trước")
     h += ('<div class="flow__ctrls">'
           '<button class="flow__btn flow__prev" type="button" aria-label="%s">'
           '<span aria-hidden="true">&larr;</span> %s</button>'
@@ -444,27 +470,44 @@ MAP_INFO = {
     "philippines": ("Philippines", "Regional coverage", "Covered together with our Singapore, Taiwan and Vietnam teams when clients hire here.", ""),
     "indonesia": ("Indonesia", "Regional coverage", "Covered together with our Singapore, Taiwan and Vietnam teams when clients hire here.", ""),
 }
+MAP_L = {
+    "zh": {"taiwan": ("台灣", "台灣團隊", "台灣團隊在台北運作：為台灣的企業提供獵才、派遣與 HR 顧問服務。"),
+           "singapore": ("新加坡", "總部", "我們的總部。作業標準、人選查核規範、資料保護與利益迴避政策都在這裡制定。"),
+           "vietnam": ("越南", "越南團隊", "越南在地人才網絡、人選開發與當地招募支援。"),
+           "malaysia": ("馬來西亞", "區域涵蓋", "當客戶在此招募時，由新加坡、台灣與越南團隊一起服務。"),
+           "thailand": ("泰國", "區域涵蓋", "當客戶在此招募時，由新加坡、台灣與越南團隊一起服務。"),
+           "philippines": ("菲律賓", "區域涵蓋", "當客戶在此招募時，由新加坡、台灣與越南團隊一起服務。"),
+           "indonesia": ("印尼", "區域涵蓋", "當客戶在此招募時，由新加坡、台灣與越南團隊一起服務。")},
+    "vi": {"taiwan": ("Đài Loan", "Đội ngũ Đài Loan", "Đội ngũ Đài Loan làm việc từ Đài Bắc: tuyển dụng, cung ứng nhân sự và tư vấn nhân sự cho doanh nghiệp tại Đài Loan."),
+           "singapore": ("Singapore", "Trụ sở chính", "Trụ sở chính của chúng tôi. Tiêu chuẩn vận hành, quy trình thẩm định ứng viên, bảo vệ dữ liệu và chính sách xung đột lợi ích đều được thiết lập tại đây."),
+           "vietnam": ("Việt Nam", "Đội ngũ Việt Nam", "Mạng lưới nhân tài địa phương, tìm kiếm ứng viên và hỗ trợ tuyển dụng trực tiếp tại Việt Nam."),
+           "malaysia": ("Malaysia", "Phủ sóng khu vực", "Khi khách hàng tuyển dụng tại đây, đội ngũ Singapore, Đài Loan và Việt Nam sẽ cùng phối hợp hỗ trợ."),
+           "thailand": ("Thái Lan", "Phủ sóng khu vực", "Khi khách hàng tuyển dụng tại đây, đội ngũ Singapore, Đài Loan và Việt Nam sẽ cùng phối hợp hỗ trợ."),
+           "philippines": ("Philippines", "Phủ sóng khu vực", "Khi khách hàng tuyển dụng tại đây, đội ngũ Singapore, Đài Loan và Việt Nam sẽ cùng phối hợp hỗ trợ."),
+           "indonesia": ("Indonesia", "Phủ sóng khu vực", "Khi khách hàng tuyển dụng tại đây, đội ngũ Singapore, Đài Loan và Việt Nam sẽ cùng phối hợp hỗ trợ.")},
+}
 MAP_ORDER = ["taiwan", "singapore", "vietnam", "malaysia", "thailand", "philippines", "indonesia"]
 MAP_PINS = {"taiwan": "taipei", "singapore": "singapore", "vietnam": "vietnam"}
 
 
 def b_map(b, lang, cfg):
     import json as _j
+    info_t = {k: ((MAP_L[lang][k] if lang in MAP_L else MAP_INFO[k][:3]) + (MAP_INFO[k][3],)) for k in MAP_INFO}
     g = _j.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "_src", "map.json"), encoding="utf-8"))
     h = section_open(b) + head(b, lang)
     if b.get("sub"):
         h += '<p class="map__sub" data-reveal>%s</p>' % esc(t(b["sub"], lang))
     h += '<div class="map" data-map data-reveal><div class="map__stage">'
-    h += '<svg viewBox="0 0 %d %d" role="img" aria-label="Map of the markets HiReKing serves">' % (g["w"], g["h"])
+    h += '<svg viewBox="0 0 %d %d" role="img" aria-label="%s">' % (g["w"], g["h"], ui(lang, "Map of the markets HiReKing serves", "HiReKing 服務市場地圖", "Bản đồ các thị trường HiReKing phục vụ"))
     h += '<defs><radialGradient id="mapsea" cx="50%%" cy="40%%" r="75%%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F6E9DE"/></radialGradient></defs>'
     h += '<rect width="%d" height="%d" fill="url(#mapsea)"/>' % (g["w"], g["h"])
     h += '<g class="map__land">%s</g>' % "".join('<path d="%s"/>' % d for d in g["land"])
     for k in MAP_ORDER:
         if k == "singapore":
             continue
-        h += '<path class="map__c" data-m="%s" tabindex="0" role="button" aria-label="%s" d="%s"/>' % (k, MAP_INFO[k][0], g["hl"][k])
+        h += '<path class="map__c" data-m="%s" tabindex="0" role="button" aria-label="%s" d="%s"/>' % (k, info_t[k][0], g["hl"][k])
     x, y = g["pts"]["singapore"]
-    h += '<g class="map__c map__c--dot" data-m="singapore" tabindex="0" role="button" aria-label="Singapore"><circle class="map__hit" cx="%s" cy="%s" r="20"/><circle class="map__sg" cx="%s" cy="%s" r="7"/></g>' % (x, y, x, y)
+    h += '<g class="map__c map__c--dot" data-m="singapore" tabindex="0" role="button" aria-label="%s"><circle class="map__hit" cx="%s" cy="%s" r="20"/><circle class="map__sg" cx="%s" cy="%s" r="7"/></g>' % (info_t["singapore"][0], x, y, x, y)
     for k, pk in MAP_PINS.items():
         x, y = g["pts"][pk]
         h += '<g class="map__pin" data-pin="%s" pointer-events="none"><circle class="map__pulse" cx="%s" cy="%s" r="8"/><circle class="map__dot" cx="%s" cy="%s" r="5"/></g>' % (k, x, y, x, y)
@@ -472,14 +515,14 @@ def b_map(b, lang, cfg):
         x, y = g["pts"][MAP_PINS.get(k, k)] if k in MAP_PINS else g["pts"][k]
         dx, dy = {"taiwan": (16, -2), "singapore": (14, 20), "vietnam": (18, 4), "malaysia": (-6, 0), "thailand": (-6, 0), "philippines": (6, 0), "indonesia": (0, 0)}[k]
         anchor = "start" if k in ("taiwan", "singapore", "vietnam") else "middle"
-        h += '<text class="map__lbl" data-lbl="%s" x="%s" y="%s" text-anchor="%s">%s</text>' % (k, x + dx, y + dy, anchor, MAP_INFO[k][0])
+        h += '<text class="map__lbl" data-lbl="%s" x="%s" y="%s" text-anchor="%s">%s</text>' % (k, x + dx, y + dy, anchor, info_t[k][0])
     h += '</svg></div><aside class="map__panel" aria-live="polite">'
     h += '<span class="map__role" data-role></span><h3 data-name></h3><p data-text></p><a class="map__mail" data-mail href="#"></a>'
     h += '<div class="map__chips">'
     for k in MAP_ORDER:
-        h += '<button type="button" class="map__chip" data-chip="%s">%s</button>' % (k, MAP_INFO[k][0])
+        h += '<button type="button" class="map__chip" data-chip="%s">%s</button>' % (k, info_t[k][0])
     h += '</div></aside>'
-    info = {k: {"name": v[0], "role": v[1], "text": v[2], "mail": v[3]} for k, v in MAP_INFO.items()}
+    info = {k: {"name": v[0], "role": v[1], "text": v[2], "mail": v[3]} for k, v in info_t.items()}
     h += '<script type="application/json" data-map-info>%s</script>' % _j.dumps(info)
     return h + "</div>" + SECTION_CLOSE
 
@@ -495,9 +538,29 @@ BLOCKS = {
 
 
 # ---------------------------------------------------------------- chrome
+def lang_switch(lang, slug):
+    rel = (slug + "/") if slug else ""
+    pre = {"en": "", "zh": "/zh", "vi": "/vi"}
+    h = ('<div class="lang"><button class="lang__btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language">'
+         '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">'
+         '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18Z"/></svg>'
+         '<span>%s</span><svg class="lang__chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>'
+         '<ul class="lang__menu">' % LANG_SHORT[lang])
+    for l in LANGS:
+        h += '<li><a href="%s/%s" hreflang="%s" lang="%s"%s>%s</a></li>' % (
+            pre[l], rel, HTML_LANG[l], HTML_LANG[l], ' aria-current="true"' if l == lang else "", LANG_NAME[l])
+    return h + "</ul></div>"
+
+
+def prefix_links(html, lang):
+    if lang == "en":
+        return html
+    return re.sub(r'href="/(?!assets/|zh/|vi/|en/)', 'href="/%s/' % lang, html)
+
+
 def render_nav(cfg, lang, alt_href):
     b = cfg["brand"]
-    h = '<a class="skip" href="#main">%s</a>' % ("跳到主要內容" if lang == "zh" else "Skip to content")
+    h = '<a class="skip" href="#main">%s</a>' % (ui(lang, "Skip to content", "跳到主要內容", "Bỏ qua đến nội dung chính"))
     h += '<nav class="nav"><div class="nav__inner">'
     h += ('<a class="logo" href="%s"><img class="logo__mark" src="%s" alt="" width="38" height="45">'
           '<span class="logo__text"><span class="logo__name">%s</span>'
@@ -520,7 +583,7 @@ def render_nav(cfg, lang, alt_href):
                     for s in sub))
         h += "</li>"
     h += "</ul>"
-    h += '<div class="nav__actions">'
+    h += '<div class="nav__actions"><!--LANG-->'
     h += ('<button class="burger" type="button" aria-label="Menu" aria-expanded="false">'
           "<span></span><span></span><span></span></button>")
     h += "</div></div>"
@@ -550,6 +613,7 @@ def render_nav(cfg, lang, alt_href):
 def render_footer(cfg, lang):
     b, c = cfg["brand"], cfg["contact"]
     about = {
+        "vi": "HRK365 là đội ngũ nhân tài và tư vấn nhân sự xuyên biên giới, phục vụ doanh nghiệp tại Đài Loan và Đông Nam Á — từ tuyển dụng, cung ứng nhân sự, dịch vụ tính lương đến tư vấn tổ chức.",
         "zh": "HRK365 是跨境人才與 HR 顧問團隊，服務台灣與東南亞的企業客戶，"
               "從招募、派遣、薪資外包到組織與制度顧問，一條線串起來。",
         "en": "HRK365 is a cross-border talent and HR consulting team serving employers "
@@ -571,16 +635,16 @@ def render_footer(cfg, lang):
         for l in links:
             h += '<a href="%s">%s</a>' % (esc(url(l["href"], lang)), esc(t(l["label"], lang)))
         h += "</div>"
-    h += "<div><h4>%s</h4>" % ("聯絡資訊" if lang == "zh" else "Contact")
-    h += '<a href="mailto:%s">Taiwan &amp; Singapore: %s</a>' % (esc(c["email"]), esc(c["email"]))
-    h += '<a href="mailto:info@hrk365.com">Vietnam: info@hrk365.com</a>'
-    h += '<a href="/contact/">%s</a>' % ("辦公室與團隊" if lang == "zh" else "Offices &amp; teams")
+    h += "<div><h4>%s</h4>" % ui(lang, "Contact", "聯絡資訊", "Liên hệ")
+    h += '<a href="mailto:%s">%s: %s</a>' % (esc(c["email"]), ui(lang, "Taiwan &amp; Singapore", "台灣與新加坡", "Đài Loan &amp; Singapore"), esc(c["email"]))
+    h += '<a href="mailto:info@hrk365.com">%s: info@hrk365.com</a>' % ui(lang, "Vietnam", "越南", "Việt Nam")
+    h += '<a href="/contact/">%s</a>' % ui(lang, "Offices &amp; teams", "辦公室與團隊", "Văn phòng &amp; đội ngũ")
     h += "</div>"
     h += "</div>"
     h += ('<div class="footer__meta"><span>&copy; <span class="js-year">%s</span> %s. %s</span></div>'
           % (date.today().year, esc(b["name"]),
-             "All rights reserved." if lang == "en" else "版權所有。")
-          + '<a href="%s">%s</a>' % (url("/privacy/", lang), "隱私權政策" if lang == "zh" else "Privacy Policy"))
+             ui(lang, "All rights reserved.", "版權所有。", "Bảo lưu mọi quyền."))
+          + '<a href="%s">%s</a>' % (url("/privacy/", lang), ui(lang, "Privacy Policy", "隱私權政策", "Chính sách quyền riêng tư")))
     return h + "</div></footer>"
 
 
@@ -592,7 +656,7 @@ BASE = """<!DOCTYPE html>
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{canonical}">
-<meta property="og:type" content="website">
+{alternates}<meta property="og:type" content="website">
 <meta property="og:site_name" content="HRK365">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
@@ -699,7 +763,7 @@ def build():
     pages.sort(key=lambda p: (p["slug"].count("/"), p["slug"]))
 
     # Clear trees from the old bilingual build.
-    for stale in ("en", "contact"):
+    for stale in ("en", "contact", "zh", "vi"):
         shutil.rmtree(os.path.join(ROOT, stale), ignore_errors=True)
 
     written = []
@@ -709,13 +773,13 @@ def build():
         slugs.append(slug)
         for lang in LANGS:
             rel = slug + "/" if slug else ""
-            out_dir = os.path.join(ROOT, rel)
+            pre = {"en": "", "zh": "zh/", "vi": "vi/"}[lang]
+            out_dir = os.path.join(ROOT, pre + rel)
             os.makedirs(out_dir, exist_ok=True)
-            canonical = base_url + "/" + rel
-            alt_zh = base_url + "/" + (slug + "/" if slug else "")
-            alt_en = base_url + "/en/" + (slug + "/" if slug else "")
-            alt_href = ("/en/" + (slug + "/" if slug else "")) if lang == "zh" \
-                else ("/" + (slug + "/" if slug else ""))
+            canonical = base_url + "/" + pre + rel
+            alternates = "".join('<link rel="alternate" hreflang="%s" href="%s/%s%s">\n' % (
+                HTML_LANG[l], base_url, {"en": "", "zh": "zh/", "vi": "vi/"}[l], rel) for l in LANGS)
+            alternates += '<link rel="alternate" hreflang="x-default" href="%s/%s">\n' % (base_url, rel)
 
             body = "".join(BLOCKS[b["type"]](b, lang, cfg)
                            for b in page["blocks"]
@@ -724,15 +788,16 @@ def build():
             og_tag = ('<meta property="og:image" content="%s%s">\n' % (base_url, og)) \
                 if og and os.path.exists(os.path.join(ROOT, og.lstrip("/"))) else ""
             jsonld = (org_jsonld(cfg) if not slug else "") + faq_jsonld(page, lang)
+            nav = prefix_links(render_nav(cfg, lang, ""), lang).replace("<!--LANG-->", lang_switch(lang, slug))
             html = BASE.format(
                 html_lang=HTML_LANG[lang],
                 title=esc(t(page["title"], lang)),
                 desc=esc(t(page["desc"], lang)),
-                canonical=canonical, alt_zh=alt_zh, alt_en=alt_en,
+                canonical=canonical, alternates=alternates,
                 jsonld=jsonld, favicon=cfg["brand"]["logo"], og_image=og_tag,
-                nav=render_nav(cfg, lang, alt_href),
-                body=body,
-                footer=render_footer(cfg, lang),
+                nav=nav,
+                body=prefix_links(body, lang),
+                footer=prefix_links(render_footer(cfg, lang), lang),
             )
             with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
                 f.write(html)
@@ -762,6 +827,9 @@ def build():
         f.write(cfg["brand"]["domain"] + "\n")
 
     print("built %d pages (%d urls)" % (len(pages), len(written)))
+    if MISSING:
+        json.dump(MISSING, open("/tmp/vi_missing.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        print("MISSING vi strings:", len(MISSING))
     for u in written:
         print("  " + u)
 

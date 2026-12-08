@@ -291,3 +291,13 @@
     setTimeout(function () { go(0); }, 60);
   });
 })();
+
+(function () {
+  var l = document.querySelector('.lang');
+  if (!l) return;
+  var b = l.querySelector('.lang__btn');
+  function set(o) { l.classList.toggle('is-open', o); b.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+  b.addEventListener('click', function (e) { e.stopPropagation(); set(!l.classList.contains('is-open')); });
+  document.addEventListener('click', function (e) { if (!l.contains(e.target)) set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+})();

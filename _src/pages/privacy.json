@@ -1,11 +1,11 @@
 {
   "slug": "privacy",
   "title": {
-    "zh": "Privacy Policy",
+    "zh": "隱私權政策",
     "en": "Privacy Policy"
   },
   "desc": {
-    "zh": "HiReKing website privacy policy: why we collect personal data, how we use it, and your rights.",
+    "zh": "HiReKing 網站隱私權政策：個人資料的蒐集目的、利用方式與您的權利。",
     "en": "HiReKing website privacy policy: why we collect personal data, how we use it, and your rights."
   },
   "blocks": [
@@ -14,32 +14,32 @@
       "crumbs": [
         {
           "label": {
-            "zh": "Privacy Policy",
+            "zh": "隱私權政策",
             "en": "Privacy Policy"
           }
         }
       ],
       "eyebrow": {
-        "zh": "Privacy Policy",
+        "zh": "隱私權政策",
         "en": "Privacy Policy"
       },
       "title": {
-        "zh": "Privacy Policy",
+        "zh": "隱私權政策",
         "en": "Privacy Policy"
       },
       "sub": {
-        "zh": "How we collect and use the personal data you give us.",
+        "zh": "我們如何蒐集與使用您提供的個人資料。",
         "en": "How we collect and use the personal data you give us."
       }
     },
     {
       "type": "rich",
       "title": {
-        "zh": "Personal data protection notice",
+        "zh": "個人資料保護告知",
         "en": "Personal data protection notice"
       },
       "html": {
-        "zh": "<h3>1. Scope</h3>\n<p>This policy explains how HiReKing (HRK365, \"we\") collects, processes and uses personal data through this website, and serves as our notice under Article 8 of Taiwan's Personal Data Protection Act.</p>\n<h3>2. Who we are and how to reach us</h3>\n<p>Data controller: the HiReKing (HRK365) Taiwan team. Contact: <a href=\"mailto:service@hrk365.com\">service@hrk365.com</a>.</p>\n<h3>3. What we collect, and why</h3>\n<p>When you contact us through the enquiry form or by email, we collect the details you choose to give us, such as your name, company, email address, phone number and message (categories: identification and contact details). We use them to reply to your enquiry, to provide information about our recruitment and HR consulting services, and to manage the resulting business relationship (purposes: human resource management, customer management and service, and contract or similar matters).</p>\n<h3>4. Period, location, recipients and method of use</h3>\n<ul>\n<li>Period: for as long as the purposes above continue, and for any period required by law or needed to handle disputes.</li>\n<li>Location: Taiwan. Because our team operates across Taiwan, Vietnam and Singapore, your enquiry may be shared among these teams in order to handle it.</li>\n<li>Recipients: our relevant staff and, where necessary, partners who help us deliver the service.</li>\n<li>Method: handled and stored electronically (email and electronic files), with appropriate security measures.</li>\n</ul>\n<h3>5. Your rights</h3>\n<p>Under Article 3 of the Personal Data Protection Act, you may ask us to let you inquire about or review your personal data, provide a copy, supplement or correct it, stop collecting, processing or using it, or delete it. Write to <a href=\"mailto:service@hrk365.com\">service@hrk365.com</a> and we will reply within a reasonable time.</p>\n<h3>6. If you do not provide data</h3>\n<p>Providing personal data is your choice. If you do not give us the contact details we need, we may not be able to reply to your enquiry.</p>\n<h3>7. Third-party services</h3>\n<p>This website loads fonts from Google Fonts. When you visit, your browser may send connection information (such as your IP address) to Google's servers, which Google handles under its own privacy policy.</p>\n<h3>8. Changes to this policy</h3>\n<p>If we change this policy, the updated version will be published on this page.</p>",
+        "zh": "<h3>一、適用範圍</h3>\n<p>本政策說明 HiReKing（HRK365，以下稱「本公司」）於本網站蒐集、處理及利用個人資料的方式，依中華民國《個人資料保護法》第八條規定告知。</p>\n<h3>二、蒐集機關與聯絡窗口</h3>\n<p>蒐集者：HiReKing（HRK365）台灣團隊。聯絡信箱：<a href=\"mailto:service@hrk365.com\">service@hrk365.com</a>。</p>\n<h3>三、蒐集的個人資料類別與特定目的</h3>\n<p>當您透過聯絡表單或電子郵件與我們聯繫時，我們會蒐集您主動提供的資料，例如姓名、公司、電子郵件、電話及訊息內容（資料類別：識別類、聯絡方式），用途限於回覆您的詢問、提供人力招募與 HR 顧問服務相關資訊，以及履行與您之間的服務往來（特定目的：人力資源管理、客戶管理與服務、契約或類似契約事務）。</p>\n<h3>四、利用的期間、地區、對象及方式</h3>\n<ul>\n<li>期間：於上述目的存續期間，以及法令要求或處理爭議所需的保存期間內。</li>\n<li>地區：台灣；因本公司團隊分布於台灣、越南與新加坡，處理您的詢問時，資料可能於上述團隊間傳遞。</li>\n<li>對象：本公司內部相關人員，以及必要時協助提供服務的合作夥伴。</li>\n<li>方式：以電子郵件、電子檔案等方式處理與保存，並採取適當的安全措施。</li>\n</ul>\n<h3>五、您的權利</h3>\n<p>依個人資料保護法第三條，您可就您的個人資料向本公司請求查詢或閱覽、製給複製本、補充或更正、停止蒐集、處理或利用，以及刪除。請來信 <a href=\"mailto:service@hrk365.com\">service@hrk365.com</a>，我們會在合理期間內回覆。</p>\n<h3>六、不提供資料的影響</h3>\n<p>您可自行決定是否提供個人資料；若未提供必要的聯絡資料，我們可能無法回覆您的詢問。</p>\n<h3>七、第三方服務</h3>\n<p>本網站使用 Google Fonts 載入字型，您瀏覽時，瀏覽器可能會向 Google 伺服器傳送連線資訊（例如 IP 位址），其處理方式依 Google 的隱私權政策。</p>\n<h3>八、政策修訂</h3>\n<p>本政策如有修訂，將公布於本頁。</p>",
         "en": "<h3>1. Scope</h3>\n<p>This policy explains how HiReKing (HRK365, \"we\") collects, processes and uses personal data through this website, and serves as our notice under Article 8 of Taiwan's Personal Data Protection Act.</p>\n<h3>2. Who we are and how to reach us</h3>\n<p>Data controller: the HiReKing (HRK365) Taiwan team. Contact: <a href=\"mailto:service@hrk365.com\">service@hrk365.com</a>.</p>\n<h3>3. What we collect, and why</h3>\n<p>When you contact us through the enquiry form or by email, we collect the details you choose to give us, such as your name, company, email address, phone number and message (categories: identification and contact details). We use them to reply to your enquiry, to provide information about our recruitment and HR consulting services, and to manage the resulting business relationship (purposes: human resource management, customer management and service, and contract or similar matters).</p>\n<h3>4. Period, location, recipients and method of use</h3>\n<ul>\n<li>Period: for as long as the purposes above continue, and for any period required by law or needed to handle disputes.</li>\n<li>Location: Taiwan. Because our team operates across Taiwan, Vietnam and Singapore, your enquiry may be shared among these teams in order to handle it.</li>\n<li>Recipients: our relevant staff and, where necessary, partners who help us deliver the service.</li>\n<li>Method: handled and stored electronically (email and electronic files), with appropriate security measures.</li>\n</ul>\n<h3>5. Your rights</h3>\n<p>Under Article 3 of the Personal Data Protection Act, you may ask us to let you inquire about or review your personal data, provide a copy, supplement or correct it, stop collecting, processing or using it, or delete it. Write to <a href=\"mailto:service@hrk365.com\">service@hrk365.com</a> and we will reply within a reasonable time.</p>\n<h3>6. If you do not provide data</h3>\n<p>Providing personal data is your choice. If you do not give us the contact details we need, we may not be able to reply to your enquiry.</p>\n<h3>7. Third-party services</h3>\n<p>This website loads fonts from Google Fonts. When you visit, your browser may send connection information (such as your IP address) to Google's servers, which Google handles under its own privacy policy.</p>\n<h3>8. Changes to this policy</h3>\n<p>If we change this policy, the updated version will be published on this page.</p>"
       }
     }

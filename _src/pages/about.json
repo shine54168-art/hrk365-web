@@ -1,12 +1,12 @@
 {
   "slug": "about",
   "title": {
-    "zh": "關於 HiReKing｜新加坡獵頭品牌的台灣團隊",
-    "en": "About HiReKing | A Singapore search firm's Taiwan team"
+    "zh": "關於 HiReKing｜一次成就一位，看重你的價值",
+    "en": "About HiReKing | One hire at a time. We value your value."
   },
   "desc": {
-    "zh": "HiReKing 來自新加坡，在台灣設立專屬團隊聚焦半導體與科技製造。顧問來自台灣一線同業，作業與治理制度承襲新加坡總部。認識我們的組成、原則與做事方式。",
-    "en": "HiReKing came from Singapore and built a dedicated Taiwan team focused on semiconductor and advanced manufacturing. Our consultants come from Taiwan's leading search firms; our standards come from our Singapore parent."
+    "zh": "HiReKing 源自新加坡的獵才與 HR 顧問公司。一次成就一位人才，我們看重你的價值。",
+    "en": "HiReKing is a Singapore-born search and HR consulting firm. One hire at a time, we value your value."
   },
   "blocks": [
     {
@@ -20,16 +20,16 @@
         }
       ],
       "eyebrow": {
-        "zh": "關於我們",
-        "en": "About us"
+        "zh": "關於 HiReKing",
+        "en": "About HiReKing"
       },
       "title": {
-        "zh": "新品牌，資深團隊",
-        "en": "A new brand with a senior team"
+        "zh": "一次成就一位人才。",
+        "en": "One hire at a time."
       },
       "sub": {
-        "zh": "HiReKing 台灣團隊成立不久，這件事我們不會藏。真正該問的不是公司幾歲，而是坐在你對面的顧問懂不懂你的產業、有沒有能力把人找出來。",
-        "en": "The HiReKing Taiwan team is new, and we will not hide it. The question worth asking is not how old the company is, but whether the consultant across the table understands your industry and can actually find the people."
+        "zh": "我們看重你的價值：你的目標、你的文化、你的人。每一個委任，我們都從理解你重視什麼開始。",
+        "en": "We value your value: your goals, your culture, your people. Every search we take on starts with understanding what matters to you."
       }
     },
     {

@@ -5,8 +5,8 @@
     "en": "Contact HiReKing"
   },
   "desc": {
-    "zh": "聯絡 HiReKing 團隊，查看我們服務的亞太市場。",
-    "en": "Contact the HiReKing team and see the markets we serve across Asia Pacific."
+    "zh": "聯絡 HiReKing，查看我們服務的亞太市場。",
+    "en": "Contact HiReKing and see the markets we serve across Asia Pacific."
   },
   "blocks": [
     {
@@ -24,8 +24,8 @@
         "en": "Contact us"
       },
       "title": {
-        "zh": "聯絡我們的團隊",
-        "en": "Talk to our team"
+        "zh": "聊聊你的需求",
+        "en": "Let's talk"
       },
       "sub": {
         "zh": "告訴我們你正在處理的職缺或人力問題。",
