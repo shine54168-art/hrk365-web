@@ -17,7 +17,7 @@
     },
     "parent": {
       "zh": "新加坡總部名稱待補",
-      "en": "Singapore HQ entity name TBC"
+      "en": "Singapore Headquarters entity name TBC"
     },
     "short": "HRK365",
     "logo": "/assets/img/logo-mark.png",
@@ -281,7 +281,7 @@
     ],
     "en": [
       "Taiwan (primary market)",
-      "Singapore (HQ)",
+      "Singapore (Headquarters)",
       "Vietnam",
       "Malaysia",
       "Thailand",

@@ -21,7 +21,7 @@
       "items": [
         { "icon": "clock", "title": { "zh": "專案期人力", "en": "Project headcount" }, "body": { "zh": "新產品導入、系統上線、擴廠專案等有明確期間的人力需求，專案結束即結束，不必背長期編制。", "en": "New product introductions, system rollouts, expansion projects — a defined period of work without adding permanent headcount." } },
         { "icon": "chart", "title": { "zh": "旺季與波動需求", "en": "Peaks and fluctuation" }, "body": { "zh": "出貨旺季、盤點期或訂單暴增時的短期補位，人力可依實際需求逐月增減。", "en": "Shipping peaks, stocktakes or order surges — headcount adjusts month by month with actual demand." } },
-        { "icon": "users", "title": { "zh": "代理與凍結期", "en": "Cover and freezes" }, "body": { "zh": "育嬰留停、長期病假代理，或總部凍結正式編制但工作仍必須有人做的情況。", "en": "Parental leave, long-term sick cover, or a headcount freeze from HQ while the work still has to get done." } }
+        { "icon": "users", "title": { "zh": "代理與凍結期", "en": "Cover and freezes" }, "body": { "zh": "育嬰留停、長期病假代理，或總部凍結正式編制但工作仍必須有人做的情況。", "en": "Parental leave, long-term sick cover, or a headcount freeze from Headquarters while the work still has to get done." } }
       ]
     },
     {
