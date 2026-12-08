@@ -51,21 +51,33 @@
             "zh": "我們的來由",
             "en": "Where We Came From"
           },
-          "href": "/about/#where-we-came-from"
+          "href": "/about/#where-we-came-from",
+          "desc": {
+            "zh": "新加坡總部與台灣團隊的故事",
+            "en": "Our Singapore roots and Taiwan team"
+          }
         },
         {
           "label": {
             "zh": "我們的原則",
             "en": "Our Principles"
           },
-          "href": "/about/#our-principles"
+          "href": "/about/#our-principles",
+          "desc": {
+            "zh": "我們不會妥協的四項承諾",
+            "en": "Four commitments we do not trade away"
+          }
         },
         {
           "label": {
             "zh": "我們如何運作",
             "en": "How We Work"
           },
-          "href": "/about/#how-we-work"
+          "href": "/about/#how-we-work",
+          "desc": {
+            "zh": "一個委任從頭到尾怎麼進行",
+            "en": "How an assignment runs, end to end"
+          }
         }
       ]
     },
@@ -81,28 +93,44 @@
             "zh": "合作方式",
             "en": "How We Engage"
           },
-          "href": "/process/"
+          "href": "/process/",
+          "desc": {
+            "zh": "合作流程，一步一步說清楚",
+            "en": "Our engagement process, step by step"
+          }
         },
         {
           "label": {
             "zh": "我們的服務",
             "en": "Our Services"
           },
-          "href": "/services/"
+          "href": "/services/",
+          "desc": {
+            "zh": "正職、派遣、大量招募與薪資外包",
+            "en": "Permanent, contract, volume hiring and payroll"
+          }
         },
         {
           "label": {
             "zh": "HR 顧問服務",
             "en": "HR Advisory Services"
           },
-          "href": "/consulting/"
+          "href": "/consulting/",
+          "desc": {
+            "zh": "組織設計、薪酬結構與勞動合規",
+            "en": "Org design, pay structure, labour compliance"
+          }
         },
         {
           "label": {
             "zh": "我們的專長",
             "en": "Our Expertise"
           },
-          "href": "/industries/"
+          "href": "/industries/",
+          "desc": {
+            "zh": "半導體、先進製造、科技與金融",
+            "en": "Semiconductor, advanced manufacturing, tech, finance"
+          }
         }
       ]
     },
@@ -125,7 +153,8 @@
         "zh": "聯絡我們",
         "en": "Contact"
       },
-      "href": "/contact/"
+      "href": "/contact/",
+      "cta": true
     }
   ],
   "footer": {

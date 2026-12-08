@@ -125,8 +125,11 @@ SECTION_CLOSE = "</div></section>"
 
 
 # ---------------------------------------------------------------- blocks
+HERO_FX = '<div class="hero__fx" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><canvas class="hero__net"></canvas></div>'
+
+
 def b_hero(b, lang, cfg):
-    h = '<header class="hero"><div class="wrap"><div class="hero__grid"><div>'
+    h = '<header class="hero">%s<div class="wrap"><div class="hero__grid"><div>' % HERO_FX
     if b.get("eyebrow"):
         h += '<span class="eyebrow">%s</span>' % esc(t(b["eyebrow"], lang))
     h += "<h1>%s</h1>" % t(b["title"], lang)
@@ -148,7 +151,7 @@ def b_hero(b, lang, cfg):
 
 
 def b_pagehero(b, lang, cfg):
-    h = '<header class="hero hero--page"><div class="wrap">'
+    h = '<header class="hero hero--page">%s<div class="wrap">' % HERO_FX
     crumbs = b.get("crumbs") or []
     if crumbs:
         parts = ['<a href="%s">%s</a>' % (url("/", lang), "首頁" if lang == "zh" else "Home")]
@@ -453,12 +456,18 @@ def render_nav(cfg, lang, alt_href):
     h += '<ul class="nav__links">'
     for item in cfg["nav"]:
         sub = item.get("children")
-        h += '<li class="%s">' % ("has-sub" if sub else "")
-        h += '<a href="%s">%s</a>' % (esc(url(item["href"], lang)), esc(t(item["label"], lang)))
+        cls = ("has-sub" if sub else "") + (" is-cta" if item.get("cta") else "")
+        h += '<li class="%s">' % cls.strip()
+        h += '<a href="%s"%s>%s</a>' % (esc(url(item["href"], lang)),
+                                         ' aria-haspopup="true"' if sub else "",
+                                         esc(t(item["label"], lang)))
         if sub:
-            h += '<div class="subnav">%s</div>' % "".join(
-                '<a href="%s">%s</a>' % (esc(url(s["href"], lang)), esc(t(s["label"], lang)))
-                for s in sub)
+            h += '<div class="subnav%s">%s</div>' % (
+                " subnav--2" if len(sub) > 3 else "",
+                "".join('<a href="%s"><b>%s</b><small>%s</small></a>' % (
+                    esc(url(s["href"], lang)), esc(t(s["label"], lang)),
+                    esc(t(s["desc"], lang)) if s.get("desc") else "")
+                    for s in sub))
         h += "</li>"
     h += "</ul>"
     h += '<div class="nav__actions">'
@@ -468,12 +477,23 @@ def render_nav(cfg, lang, alt_href):
     # mobile drawer
     h += '<div class="mobile">'
     for item in cfg["nav"]:
-        h += '<a href="%s">%s</a>' % (esc(url(item["href"], lang)), esc(t(item["label"], lang)))
+        if item.get("cta"):
+            h += '<a class="btn btn--primary m-cta" href="%s">%s</a>' % (
+                esc(url(item["href"], lang)), esc(t(item["label"], lang)))
+            continue
         if item.get("children"):
-            h += '<div class="sub">%s</div>' % "".join(
-                '<a href="%s">%s</a>' % (esc(url(s["href"], lang)), esc(t(s["label"], lang)))
+            h += '<div class="m-item"><div class="m-row"><a href="%s">%s</a>' % (
+                esc(url(item["href"], lang)), esc(t(item["label"], lang)))
+            h += '<button class="m-toggle" type="button" aria-expanded="false" aria-label="Expand"></button></div>'
+            h += '<div class="sub"><div class="sub__in">%s</div></div></div>' % "".join(
+                '<a href="%s"><b>%s</b><small>%s</small></a>' % (
+                    esc(url(s["href"], lang)), esc(t(s["label"], lang)),
+                    esc(t(s["desc"], lang)) if s.get("desc") else "")
                 for s in item["children"])
-    h += "</div></nav>"
+        else:
+            h += '<div class="m-item"><div class="m-row"><a href="%s">%s</a></div></div>' % (
+                esc(url(item["href"], lang)), esc(t(item["label"], lang)))
+    h += '</div><div class="nav__progress" aria-hidden="true"></div></nav>'
     return h
 
 
